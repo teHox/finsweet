@@ -1,0 +1,176 @@
+@import url("https://fonts.googleapis.com/css2?family=Sen:wght@400..800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Sen", sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+body {
+  padding-top: 80px;
+  @media (max-width: 768px) {
+    padding-top: 72px;
+  }
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 1240px;
+  padding: 0 20px;
+}
+
+.button {
+  padding: 16px 48px;
+  background: #ffd050;
+  border: none;
+  color: #232536;
+  font-size: 18px;
+  line-height: 24px;
+  cursor: pointer;
+  transition: background 0.3s;
+  &:hover {
+    background: #edc14a;
+  }
+}
+
+.burger-btn {
+  position: relative;
+  display: none;
+  width: 30px;
+  height: 23px;
+  overflow: hidden;
+  z-index: 10;
+  span {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    transition:
+      0.5s ease rotate,
+      0.5s ease left;
+  }
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    transition:
+      0.5s ease rotate,
+      0.5s ease top;
+  }
+  &:before {
+    top: 0;
+  }
+  &:after {
+    bottom: 0;
+  }
+  @media (max-width: 768px) {
+    display: block;
+    &_active {
+      span {
+        left: 30px;
+      }
+      &:before {
+        top: 10px;
+        rotate: 45deg;
+      }
+      &:after {
+        top: 10px;
+        rotate: -45deg;
+      }
+    }
+  }
+}
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  background: #232536;
+  &__wrapper {
+    padding: 12px 20px;
+  }
+  &__logo {
+    font-size: 36px;
+    line-height: 48px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    b {
+      font-weight: 700;
+      margin-top: -7px;
+    }
+  }
+  &__menu {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  &__link {
+    position: relative;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 28px;
+    &::after {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      content: "";
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #ffffff;
+      transition: transform 0.3s;
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+    &:hover {
+      &::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+  }
+  &__button {
+    color: #232536;
+    background: #ffffff;
+    font-weight: 700;
+    &:hover {
+      background: #f4f0f8;
+    }
+  }
+  @media (max-width: 768px) {
+    &__menu {
+      flex-direction: column;
+      position: absolute;
+      background: #232536;
+      top: 0;
+      right: -100%;
+      height: 100vh;
+      padding: 20px 50px;
+      border-left: 1px solid #fff;
+      transition: right 0.5s;
+      &_active {
+        right: 0;
+      }
+    }
+  }
+}
