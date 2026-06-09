@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "scss": "sass --watch scss:css"
+  },
+  "dependencies": {
+    "sass": "^1.100.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.4"
+  }
+}
